@@ -4,14 +4,17 @@ export default function Home() {
   return (
     <>
       <SiteEffects />
-      <div className="bg-noise" aria-hidden="true" />
+      <div className="bg-orb bg-orb-left" aria-hidden="true" />
+      <div className="bg-orb bg-orb-right" aria-hidden="true" />
+      <div className="bg-grid" aria-hidden="true" />
 
       <header className="site-header" data-reveal>
         <a className="brand" href="#top" aria-label="Axio home">
           <span className="brand-mark" aria-hidden="true">
             AX
           </span>
-          <span className="brand-text">axio</span>
+          <span className="brand-word">axio</span>
+          <span className="brand-chip">terminal</span>
         </a>
 
         <nav className="site-nav" aria-label="Primary navigation">
@@ -23,25 +26,29 @@ export default function Home() {
           <a href="#status">Status</a>
         </nav>
 
-        <a
-          className="button button-ghost"
-          href="https://github.com/axio-sh/axio"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-        </a>
+        <div className="header-actions">
+          <span className="status-indicator">live runtime</span>
+          <a
+            className="button button-ghost"
+            href="https://github.com/axio-sh/axio"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
       </header>
 
       <main id="top" className="site-main">
         <section className="hero section" data-reveal>
           <div className="hero-copy">
-            <p className="eyebrow">Rust-native coding agent</p>
-            <h1>Build with Codex and Claude from your terminal.</h1>
+            <p className="kicker">Rust-native coding agent</p>
+            <h1>Ship code from a black-glass terminal cockpit.</h1>
             <p className="lede">
               Axio combines one-shot execution, interactive streaming chat,
               subagent delegation, and policy-gated tool use in a single CLI.
             </p>
+
             <div className="hero-actions">
               <a className="button" href="#product">
                 Explore Product
@@ -55,35 +62,49 @@ export default function Home() {
                 Read Docs
               </a>
             </div>
+
+            <ul className="hero-tags" aria-label="Product highlights">
+              <li>
+                <span>run</span> + <span>chat</span> + <span>connect</span>
+              </li>
+              <li>Policy-enforced tooling with approvals</li>
+              <li>Delegated subagents in the same turn</li>
+            </ul>
           </div>
 
-          <div className="hero-panels">
-            <article className="terminal-card">
+          <div className="hero-stack">
+            <article className="terminal-card panel">
               <div className="terminal-head">
-                <span className="dot dot-red" />
-                <span className="dot dot-amber" />
-                <span className="dot dot-green" />
-                <strong>axio session</strong>
+                <div className="terminal-dots" aria-hidden="true">
+                  <span className="dot dot-red" />
+                  <span className="dot dot-amber" />
+                  <span className="dot dot-green" />
+                </div>
+                <strong>axio session: /workspace</strong>
               </div>
+
               <div className="terminal-body">
-                <p>
-                  <span className="prompt">$</span>{" "}
+                <p className="terminal-line">
+                  <span className="prompt">$</span>
                   <code id="rotating-command" aria-live="polite">
                     axio chat
                   </code>
                 </p>
-                <p className="terminal-line">
-                  Session: <span className="accent">@build</span> | openai /
+                <p className="terminal-note">
+                  Agent: <span className="token-accent">@build</span> | openai /
                   gpt-5.3-codex
                 </p>
-                <p className="terminal-line">
-                  Type <code>/model</code> for picker, <code>@explore</code> to
-                  delegate.
+                <p className="terminal-note">
+                  Delegation: <code>@explore</code> and <code>task</code> for
+                  isolated deep research.
                 </p>
-                <p className="terminal-line">
-                  Tool policy: <span className="ok">read allow</span>,{" "}
-                  <span className="warn">write/bash/network prompt</span>,{" "}
-                  <span className="deny">secrets deny</span>.
+                <p className="terminal-note">
+                  Policy: <span className="token-safe">read allow</span>,{" "}
+                  <span className="token-prompt">write/bash/network prompt</span>,{" "}
+                  <span className="token-deny">secrets deny</span>.
+                </p>
+                <p className="terminal-note">
+                  Session heartbeat: <span id="terminal-time">--:--:--</span> UTC
                 </p>
                 <p className="cursor-line" aria-hidden="true">
                   _
@@ -91,7 +112,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="status-card">
+            <article className="snapshot-card panel">
               <h2>Current release snapshot</h2>
               <ul>
                 <li>
@@ -99,15 +120,14 @@ export default function Home() {
                   <code>connect</code>, <code>auth</code>
                 </li>
                 <li>
-                  <strong>In progress:</strong> <code>replay</code>,{" "}
-                  <code>runs</code>, <code>index</code>
+                  <strong>In progress:</strong> <code>replay</code>, <code>runs</code>,{" "}
+                  <code>index</code>
                 </li>
                 <li>
                   <strong>Runtime providers:</strong> OpenAI + Anthropic
                 </li>
                 <li>
-                  <strong>Default priority:</strong> OpenAI first, then
-                  Anthropic
+                  <strong>Default priority:</strong> OpenAI first, then Anthropic
                 </li>
               </ul>
             </article>
@@ -116,33 +136,29 @@ export default function Home() {
 
         <section id="product" className="section" data-reveal>
           <div className="section-head">
-            <p className="eyebrow">Product</p>
+            <p className="kicker">Product</p>
             <h2>Three core workflows, one command surface</h2>
           </div>
           <div className="grid grid-3">
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>One-shot execution</h3>
               <p>
-                Use <code>axio run &lt;prompt&gt;</code> for direct coding tasks
-                with a full tool loop and end-turn completion.
+                Use <code>axio run &lt;prompt&gt;</code> for direct coding tasks with
+                a full tool loop and end-turn completion.
               </p>
-              <p className="meta">
-                Tool loop cap: 8 iterations for safety and control.
-              </p>
+              <p className="meta">Tool loop cap: 8 iterations for safety and control.</p>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Interactive streaming chat</h3>
               <p>
                 Use <code>axio chat</code> for a full-screen TUI with slash
                 commands, model switching, and permission prompts.
               </p>
-              <p className="meta">
-                Automatic fallback to line mode when no TTY is available.
-              </p>
+              <p className="meta">Automatic fallback to line mode when no TTY is available.</p>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Provider onboarding</h3>
               <p>
                 Use <code>axio connect</code> to set up Codex OAuth
@@ -157,11 +173,11 @@ export default function Home() {
 
         <section id="agents" className="section" data-reveal>
           <div className="section-head">
-            <p className="eyebrow">Agents</p>
+            <p className="kicker">Agents</p>
             <h2>Primary agents plus delegated subagents</h2>
           </div>
           <div className="grid grid-2">
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Primary profiles</h3>
               <ul className="tight-list">
                 <li>
@@ -174,22 +190,20 @@ export default function Home() {
                   <code>review</code> - quality, security, performance checks
                 </li>
                 <li>
-                  <code>debug</code> - root-cause investigation and fix
-                  validation
+                  <code>debug</code> - root-cause investigation and fix validation
                 </li>
               </ul>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Delegation model</h3>
               <ul className="tight-list">
                 <li>
-                  Inline delegation: <code>@general</code> and{" "}
-                  <code>@explore</code>
+                  Inline delegation: <code>@general</code> and <code>@explore</code>
                 </li>
                 <li>
-                  Model-emitted <code>task</code> tool calls execute subagents
-                  and continue the same turn
+                  Model-emitted <code>task</code> tool calls execute subagents and
+                  continue the same turn
                 </li>
                 <li>
                   Custom agents can be loaded from markdown files in
@@ -202,26 +216,25 @@ export default function Home() {
 
         <section id="safety" className="section" data-reveal>
           <div className="section-head">
-            <p className="eyebrow">Safety</p>
+            <p className="kicker">Safety</p>
             <h2>Policy-gated tooling with explicit approvals</h2>
           </div>
           <div className="grid grid-2">
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Built-in tools</h3>
               <p className="tool-list">
-                <code>bash</code> <code>read</code> <code>glob</code>
-                <code>grep</code> <code>write</code> <code>edit</code>
-                <code>task</code>
+                <code>bash</code> <code>read</code> <code>glob</code> <code>grep</code>{" "}
+                <code>write</code> <code>edit</code> <code>task</code>
               </p>
               <p>
-                Unknown tools are returned to the model as tool errors.{" "}
+                Unknown tools are returned to the model as tool errors.
                 Prompt-scoped actions can be auto-approved with <code>-y</code>.
               </p>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Default policy behavior</h3>
-              <table>
+              <table className="policy-table">
                 <thead>
                   <tr>
                     <th scope="col">Scope</th>
@@ -257,12 +270,12 @@ export default function Home() {
 
         <section id="providers" className="section" data-reveal>
           <div className="section-head">
-            <p className="eyebrow">Providers and models</p>
+            <p className="kicker">Providers and models</p>
             <h2>Codex + Claude with deterministic selection</h2>
           </div>
 
           <div className="grid grid-3">
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>OpenAI</h3>
               <p>
                 Codex OAuth via browser PKCE or headless device flow. Requests
@@ -270,7 +283,7 @@ export default function Home() {
               </p>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Anthropic</h3>
               <p>
                 Claude OAuth, OAuth-to-API-key creation, or manual API key.
@@ -278,7 +291,7 @@ export default function Home() {
               </p>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Model controls</h3>
               <p>
                 Searchable picker with favorites, recents, thinking variants,
@@ -287,7 +300,7 @@ export default function Home() {
             </article>
           </div>
 
-          <article className="feature-card select-order">
+          <article className="feature-card panel select-order">
             <h3>Selection order</h3>
             <ol>
               <li>
@@ -304,20 +317,19 @@ export default function Home() {
 
         <section id="architecture" className="section" data-reveal>
           <div className="section-head">
-            <p className="eyebrow">Architecture</p>
+            <p className="kicker">Architecture</p>
             <h2>Workspace layout built for maintainable internals</h2>
           </div>
 
           <div className="grid grid-2">
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Core modules</h3>
               <ul className="tight-list">
                 <li>
                   <code>apps/axio-cli</code> - command surface and chat UX
                 </li>
                 <li>
-                  <code>crates/axio-core</code> - run orchestration and tool
-                  loops
+                  <code>crates/axio-core</code> - run orchestration and tool loops
                 </li>
                 <li>
                   <code>crates/axio-provider</code> - provider registry and auth
@@ -327,13 +339,13 @@ export default function Home() {
                   <code>crates/axio-tools</code> - built-in tool implementations
                 </li>
                 <li>
-                  <code>crates/axio-protocol</code> - shared provider/tool
-                  policy types
+                  <code>crates/axio-protocol</code> - shared provider/tool policy
+                  types
                 </li>
               </ul>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Reliability details</h3>
               <ul className="tight-list">
                 <li>
@@ -341,8 +353,8 @@ export default function Home() {
                   snapshot, network fetch
                 </li>
                 <li>
-                  CI enforces format, clippy, tests, docs, and release builds
-                  on Linux/macOS/Windows
+                  CI enforces format, clippy, tests, docs, and release builds on
+                  Linux/macOS/Windows
                 </li>
                 <li>Credential file writes use restrictive permissions on Unix</li>
               </ul>
@@ -352,12 +364,12 @@ export default function Home() {
 
         <section id="status" className="section" data-reveal>
           <div className="section-head">
-            <p className="eyebrow">Status</p>
+            <p className="kicker">Status</p>
             <h2>Shipped capabilities and next UX milestones</h2>
           </div>
 
           <div className="grid grid-2">
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Shipping today</h3>
               <ul className="tight-list">
                 <li>Full-screen chat TUI with slash commands and modal pickers</li>
@@ -369,7 +381,7 @@ export default function Home() {
               </ul>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card panel">
               <h3>Planned next</h3>
               <ul className="tight-list">
                 <li>In-modal OAuth progress and status flow</li>
